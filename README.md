@@ -2,7 +2,6 @@
 
 Lokal laufendes Spracherkennungs-Tool für Windows — tippe diktierte Sprache direkt an die Cursorposition, in jeder Anwendung, ohne Cloud.
 
-Powered by [whisper.cpp](https://github.com/ggml-org/whisper.cpp) · MIT License
 
 ---
 
