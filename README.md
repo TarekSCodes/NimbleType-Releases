@@ -1,6 +1,6 @@
 # NimbleType
 
-A local, offline speech-to-text tool for Windows — speaks to your cursor, in any application, no cloud required.
+A local, real-time speech-to-text tool for Windows — transcribes your voice and types the text directly at your cursor, in any application, no cloud required.
 
 ---
 
@@ -16,12 +16,27 @@ A local, offline speech-to-text tool for Windows — speaks to your cursor, in a
 
 ---
 
+## Features
+
+- **Types at your cursor** — transcribed text is injected into whatever application has focus (browser, editor, chat, etc.)
+- **100% offline** — runs entirely on your machine, no data leaves your device
+- **Toggle or Push-to-Talk** — choose your preferred activation style
+- **VAD streaming** — text appears sentence by sentence as you speak, without stopping the recording
+- **Voice Commands** — map spoken phrases to keystrokes (e.g. say "enter" to press Enter)
+- **GPU acceleration** — optional NVIDIA CUDA or Vulkan support for lower latency
+- **Multilingual** — supports 99+ languages via Whisper
+- **Settings UI** — configure everything via the built-in settings window, no config file editing required
+- **In-app model download** — download Whisper models directly from Settings with a live progress bar
+- **UI language** — Settings available in English and German
+
+---
+
 ## Quick start
 
 1. Download and extract the ZIP for your hardware
 2. Run `NimbleType.exe` — a tray icon appears in the taskbar
-3. **Right-click the tray icon → Settings**
-4. In the Settings window, go to the **Model** section and download a model (see below)
+3. Right-click the tray icon → **Settings**
+4. In the **Model** section, download a model (see table below)
 5. Click **Save & Restart**, then click into any application and press the hotkey
 
 > **Default hotkey:** `Ctrl+W` — press once to start recording, press again to stop.
@@ -30,7 +45,7 @@ A local, offline speech-to-text tool for Windows — speaks to your cursor, in a
 
 ## Models
 
-Models are downloaded directly from the Settings window (**right-click tray icon → Settings → Model section**). No manual download needed.
+Models are downloaded directly from the Settings window. No manual download needed.
 
 | Model | Size | Quality | GPU needed? | Notes |
 |-------|------|---------|-------------|-------|
@@ -46,6 +61,39 @@ Models are downloaded directly from the Settings window (**right-click tray icon
 
 ---
 
+## How to use
+
+### Toggle mode (default)
+Press the hotkey once → recording starts (tray icon turns red).
+After each natural speech pause, the transcribed text is automatically typed at your cursor.
+Press the hotkey again to stop.
+
+### Push-to-Talk mode
+Hold the hotkey while speaking → release to transcribe and insert the text.
+
+Switch between modes in **Settings → Recording → Activation mode**.
+
+### Voice Commands
+Voice Commands let you trigger keystrokes by speaking a phrase instead of typing.
+
+**Example:** Add a command with trigger `"enter"` and key `Enter` — whenever Whisper recognises that word as a standalone utterance, it sends the Enter key instead of typing the word.
+
+**To configure:**
+1. Open Settings → **Voice Commands**
+2. Enable the toggle
+3. Enter a trigger phrase, select a key (and optional modifier), click **Add**
+4. Click **Save & Restart**
+
+> **Note:** The trigger phrase must match the entire transcribed segment — say only the command word, nothing before or after it.
+
+---
+
+## Settings UI language
+
+The Settings window is available in **English** and **German**. Switch the language in **Settings → Interface → Language**. The change takes effect immediately without restarting.
+
+---
+
 ## System requirements
 
 | | Minimum |
@@ -54,22 +102,6 @@ Models are downloaded directly from the Settings window (**right-click tray icon
 | **RAM** | 4 GB (8 GB+ for medium / large models) |
 | **GPU** | Optional — NVIDIA for CUDA build, any GPU for Vulkan build |
 | **Disk** | 500 MB + model size |
-
----
-
-## How to use
-
-### Toggle mode (default)
-Press the hotkey once → recording starts.  
-After each natural speech pause, the transcribed text is automatically typed at your cursor.  
-Press the hotkey again to stop.
-
-### Push-to-Talk mode
-Hold the hotkey while speaking → release to transcribe and insert the text.
-
-Switch between modes in **Settings → Recording → Activation mode**.
-
-> **Note:** After changing any setting, click **Save & Restart** — the app restarts automatically and applies the new configuration.
 
 ---
 
@@ -82,13 +114,18 @@ Switch between modes in **Settings → Recording → Activation mode**.
 - Check `logs/app.log` next to the `.exe` for error details
 
 **Poor transcription accuracy**
-- Set the language explicitly in Settings instead of *Auto* (especially for tiny/base/small models)
+- Set the language explicitly in Settings instead of *Auto* (especially for tiny / base / small models)
 - Try a larger model (base → small → medium)
 - Speak clearly and close to the microphone
 
+**Voice Command not triggered**
+- Make sure Voice Commands is enabled in Settings
+- Speak only the trigger word in isolation — nothing before or after
+- Check that the trigger phrase matches what Whisper actually transcribes (look at `logs/app.log`)
+
 **App does not start / tray icon missing**
 - Make sure you extracted the full ZIP — do not run directly from inside the archive
-- Check that `NimbleType.exe` is in the same folder as `WebView2Loader.dll` and the `ui/` folder
+- Verify that `NimbleType.exe` is in the same folder as `WebView2Loader.dll` and the `ui/` folder
 
 **CUDA build: no GPU acceleration**
 - Confirm you have an NVIDIA GPU and up-to-date drivers
@@ -102,5 +139,5 @@ MIT — see [LICENSE](LICENSE).
 
 Third-party library licenses are included in `THIRD_PARTY_LICENSES.txt` inside the ZIP.
 
-NimbleType is not affiliated with or endorsed by OpenAI.  
+NimbleType is not affiliated with or endorsed by OpenAI.
 Whisper model weights are subject to the [OpenAI model license](https://github.com/openai/whisper/blob/main/LICENSE).
